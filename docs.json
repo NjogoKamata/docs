@@ -18,7 +18,8 @@
             "pages": [
               "getting-started/introduction",
               "getting-started/quickstart",
-              "getting-started/concepts"
+              "getting-started/concepts",
+              "getting-started/faq"
             ]
           },
           {
@@ -40,11 +41,17 @@
         "groups": [
           {
             "group": "Hardware & Network",
-            "pages": ["integrations/mikrotik", "integrations/freeradius", "integrations/genieacs"]
+            "pages": [
+              "integrations/mikrotik",
+              "integrations/freeradius",
+              "integrations/genieacs"
+            ]
           },
           {
             "group": "Payments",
-            "pages": ["integrations/mpesa-daraja"]
+            "pages": [
+              "integrations/mpesa-daraja"
+            ]
           }
         ]
       },
@@ -53,7 +60,10 @@
         "groups": [
           {
             "group": "API",
-            "pages": ["api-reference/overview", "api-reference/authentication"]
+            "pages": [
+              "api-reference/overview",
+              "api-reference/authentication"
+            ]
           }
         ]
       }
@@ -92,7 +102,13 @@
     }
   },
   "contextual": {
-    "options": ["copy", "view", "chatgpt", "claude", "perplexity"]
+    "options": [
+      "copy",
+      "view",
+      "chatgpt",
+      "claude",
+      "perplexity"
+    ]
   },
   "footer": {
     "socials": {
