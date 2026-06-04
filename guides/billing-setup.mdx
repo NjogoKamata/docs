@@ -17,7 +17,7 @@ FyberPay handles the entire billing lifecycle for your ISP: invoice generation, 
 Settings → Billing covers two things that are easy to confuse:
 
 1. **How you bill your subscribers** – plans, invoice prefix, currency, tax, grace period, dunning. This is the bulk of this page.
-2. **How FyberPay bills you (and pays you)** – your platform fee, hotspot commission accrual, the 1% transaction fee on centralized paybill, and the **settlement destination** where centralized funds are disbursed each business day.
+2. **How FyberPay bills you (and pays you)** – your platform fee, hotspot commission accrual, and the **Settlement** section (destination, batch or instant mode, payout threshold) that governs how centralized collections reach you.
 
 Subscriber-side billing details are below. Platform-side billing has its own section: see [Platform fees and settlement](#platform-fees-and-settlement).
 
@@ -191,9 +191,9 @@ A flat monthly fee tied to your tier (Starter / Growth / Pro / Enterprise) plus 
 
 ### Transaction fee (centralized paybill)
 
-When subscribers pay into **FyberPay's shared M-Pesa Paybill** (`4026145`), FyberPay deducts **1%** of each successful payment as a transaction fee. The fee is itemised on each disbursement and rolled into the monthly platform invoice.
+FyberPay charges **no transaction fee** on subscriber payments collected into the shared M-Pesa Paybill (`4026145`). Collections settle to you in full; the only deduction is the actual **M-Pesa B2B fee** on each payout (a Safaricom charge, itemised on every disbursement and borne by the ISP). FyberPay's revenue is the monthly platform invoice, not a cut of your collections.
 
-ISPs running their own Daraja credentials in **direct mode** pay no transaction fee here. See [M-Pesa Integration → Centralized vs Direct](/guides/mpesa-integration) for the choice between modes.
+ISPs running their own Daraja credentials in **direct mode** collect straight into their own paybill, so neither the settlement step nor the payout fee exists there. See [M-Pesa Integration → Centralized vs Direct](/guides/mpesa-integration) for the choice between modes.
 
 ### Hotspot commission
 
@@ -201,7 +201,7 @@ A percentage of hotspot voucher revenue, **accrued per voucher purchase and bill
 
 ### Settlement destination
 
-Centralized-mode payments collect into FyberPay's paybill, then disburse to the ISP the next business day. The destination is configured at **Settings → Billing → Settlement destination**:
+Centralized-mode payments collect into FyberPay's paybill, then disburse to the ISP per your **settlement mode**: batch (accumulate to a payout threshold, checked daily, one flat M-Pesa fee per payout) or instant (per payment), with a **Disburse now** button for on-demand sweeps. The destination and mode are configured at **Settings → Billing → Settlement**:
 
 - **M-Pesa Paybill** – your Safaricom paybill plus an account name.
 - **M-Pesa Till (Buy Goods)** – a till number (e.g. `5332138`). No account-number suffix.

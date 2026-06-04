@@ -14,7 +14,7 @@ Every FyberPay ISP collects M-Pesa payments from subscribers; the question is wh
 
 | Mode | Funds collected on | Daraja credentials | Transaction fee | Settlement to ISP |
 |---|---|---|---|---|
-| **Centralized** (default) | FyberPay's M-Pesa Paybill `4026145` | Not required | 1% deducted on each successful payment | Next business day to the ISP's configured settlement destination (M-Pesa Paybill, Till, or bank-via-Tuma) |
+| **Centralized** (default) | FyberPay's M-Pesa Paybill `4026145` | Not required | None from FyberPay; the actual M-Pesa B2B fee is deducted per payout | Per your settlement mode (batch to a threshold, instant, or Disburse now) to the ISP's configured destination (M-Pesa Paybill, Till, or bank-via-Tuma) |
 | **Direct** | Your own Paybill or Till | Required (Consumer Key, Consumer Secret, Passkey) | None on FyberPay's side; Safaricom charges still apply | Funds reach your Safaricom account immediately, no FyberPay settlement step |
 
 <Info>
@@ -23,7 +23,7 @@ Every FyberPay ISP collects M-Pesa payments from subscribers; the question is wh
 
 ## Centralized paybill
 
-Centralized mode is the default for every new ISP. Subscribers pay into FyberPay's Paybill (`4026145`) using their FyberPay account number. FyberPay reconciles each payment to the right subscriber, deducts the 1% transaction fee, and disburses the net amount to the ISP the next business day.
+Centralized mode is the default for every new ISP. Subscribers pay into FyberPay's Paybill (`4026145`) using **their own phone number** as the account number (a short canonical code works as a fallback). FyberPay matches each payment to the right subscriber automatically and settles collections to the ISP in full per the ISP's settlement mode, minus only the M-Pesa B2B fee on each payout.
 
 ### Subscriber payment instructions
 
@@ -38,7 +38,7 @@ Amount: KES 2,500
 
 ### Settlement destination
 
-Centralized requires the ISP to declare where their daily disbursement should land. Configure at **Settings → Billing → Settlement destination**:
+Centralized requires the ISP to declare where payouts should land. Configure at **Settings → Billing → Settlement**, along with the settlement mode (batch or instant) and payout threshold:
 
 - **M-Pesa Paybill** – Safaricom paybill number (e.g. `123456`) plus account name.
 - **M-Pesa Till (Buy Goods)** – till number (e.g. `5332138`). Single-line, no account-number suffix.
@@ -48,7 +48,7 @@ If no destination is configured, disbursements queue with a `MissingSettlementPa
 
 ### Transaction fee
 
-FyberPay deducts **1%** of each successful centralized payment. The fee is shown as a separate line on each disbursement and on the monthly platform invoice. ISPs running their own Daraja credentials in direct mode pay no transaction fee here.
+FyberPay deducts **no transaction fee** on centralized payments. Collections settle in full; the only deduction is the actual M-Pesa B2B fee on each payout, shown as a separate line on every disbursement. ISPs in direct mode collect straight into their own paybill with no settlement step at all.
 
 ## Direct mode
 
